@@ -47,3 +47,6 @@ _autosave-*
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# 10_nam_listen: .nam에서 만든 모델 가중치 헤더 (저작권 문제로 제외, tools/nam_to_header.py로 생성)
+sketches/10_nam_listen/src/model_data.h
