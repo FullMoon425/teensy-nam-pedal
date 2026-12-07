@@ -19,7 +19,10 @@
 
 namespace bench {
 
-constexpr int kMaxFrames = 128;  // AUDIO_BLOCK_SAMPLES
+#ifndef BENCH_MAX_FRAMES
+#define BENCH_MAX_FRAMES 128  // AUDIO_BLOCK_SAMPLES (11_h723_benchmark는 블록 크기별로 바꿔 빌드)
+#endif
+constexpr int kMaxFrames = BENCH_MAX_FRAMES;
 
 // ---------------------------------------------------------------- 활성화
 // 공식 NAM/activations.h 의 fast_tanh, fast_sigmoid 그대로
