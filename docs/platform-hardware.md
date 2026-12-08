@@ -346,7 +346,7 @@ GPIO 55개 사용 (+ NRST, BOOT0), 82개 중 27개 남음. 그중 10개는 아�
 1. 부품 선정: 1차 결과는 [platform-bom.md](platform-bom.md). 회로도의 풋프린트는 모두 정해짐. DC 잭은 패널 고정형 + 전선(확정): J5 JST XH **3핀**(1번 +9V = 슬리브, 3번 GND = 센터). 풋스위치 2핀 커넥터와 바꿔 꽂지 못하게 3핀으로 함
 2. 코덱·버퍼 검증: 개발 보드 검증은 생략하고 첫 기판에서 오디오 패스스루와 잡음 측정
 3. KiCad 회로도([hardware/schematics/platform](../hardware/schematics/platform)): ~~전원~~ → ~~MCU~~ → ~~PCM3060·버퍼~~ → ~~릴레이·잭~~ → ~~조작계~~. 5장 완료, ERC 0건, 연결 목록 대조 일치(2026-12-07)
-4. PCB([platform.kicad_pcb](../hardware/schematics/platform/platform.kicad_pcb), 생성: tools/place.py): 배치 완료, **전체 배선 완료(2026-12-07, 미연결 0)**. 기타 입력은 아랫면, 출력은 윗면 위주로 나눠 배선 (tools/route.py). 남은 일: SAI 직렬 저항을 MCU 쪽으로 이동, 실크 정리, OLED 치수 확인, 1:1 종이 조립 확인
+4. PCB([platform.kicad_pcb](../hardware/schematics/platform/platform.kicad_pcb), 생성: tools/place.py): 배치 완료, **전체 배선 완료(2026-12-07, 미연결 0)**. 기타 입력은 아랫면, 출력은 윗면 위주로 나눠 배선 (tools/route.py). 직렬 저항은 신호를 내보내는 핀 옆, 부품 번호는 tools/silk.py로 정리. 남은 일: OLED 치수 확인, 1:1 종이 조립 확인
 
 ### 11-1. 기판과 케이스 배치 (2026-12-07)
 

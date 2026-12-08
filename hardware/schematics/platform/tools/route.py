@@ -100,6 +100,6 @@ for r in ('U1', 'C5', 'C6', 'C7', 'C9', 'C10', 'D1', 'J6', 'U6'):               
 # 바닥 면: In2 = GND 전체, In1 = +3V3, F·B 빈 곳 = GND
 for l, n in ((In2_Cu, 'GND'), (In1_Cu, '+3V3'), (F_Cu, 'GND'), (B_Cu, 'GND')):
     z = pcbnew.ZONE(b); z.SetLayer(l); z.SetNet(net(n)); z.Outline().NewOutline(); [z.Outline().Append(P(*q)) for q in OUT]
-    z.SetLocalClearance(FromMM(.2 if l == In1_Cu else .25)); z.SetMinThickness(FromMM(.2)); z.SetThermalReliefGap(FromMM(.25)); z.SetThermalReliefSpokeWidth(FromMM(.4)); b.Add(z)
+    z.SetLocalClearance(FromMM(.16 if l == In1_Cu else .25)); z.SetMinThickness(FromMM(.2)); z.SetThermalReliefGap(FromMM(.25)); z.SetThermalReliefSpokeWidth(FromMM(.4)); b.Add(z)
 pcbnew.SaveBoard(PCB, b); b = pcbnew.LoadBoard(PCB); pcbnew.ZONE_FILLER(b).Fill(b.Zones()); pcbnew.SaveBoard(PCB, b)
 print('선 %d개, 실패 %d' % (len(out.splitlines()) - fail, fail))
