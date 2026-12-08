@@ -63,7 +63,7 @@
 
 ## 4. 일반 부품 (JLC Basic에서 고를 것)
 
-부품 번호는 회로도 작성 때 JLC Basic 목록에서 고릅니다.
+LCSC 번호는 [tools/fab.py](../hardware/schematics/platform/tools/fab.py)의 표에 있습니다(2026-12-08 값·전압·패키지 확인, 재고는 주문 때 확인).
 
 | 용도 | 종류 | 비고 |
 |---|---|---|
@@ -91,7 +91,7 @@
 | 풋스위치 | 2 | 모멘터리 소프트터치 SPST, 12mm 페달용 | 케이스에 고정, 전선 + JST XH 2핀 (확정) |
 | LED | 2 | 3mm + 베젤 | |
 | 노브 | 4 | 인코더 샤프트(D형 또는 널링)에 맞춤 | |
-| OLED | 1 | Waveshare 2.23" 128x32 SPI 모듈 | HAT 옆 7핀 헤더를 J9에 직접 또는 짧은 전선으로 연결 (platform-hardware.md 11-1절) |
+| OLED | 1 | Waveshare 2.23" 128x32 SPI 모듈 | HAT 옆 7핀 헤더를 짧은 전선 7개로 J9에 연결 (platform-hardware.md 11-1절) |
 | (JLC 조립) microSD 소켓 | 1 | 푸시-푸시 SMD | 손납땜이 어려워 JLC 조립으로 이동 |
 | 케이스 | 1 | PCB 배치 후 결정 | |
 
