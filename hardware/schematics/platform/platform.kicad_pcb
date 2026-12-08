@@ -3368,7 +3368,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "MMBT3906"
+		(property "Value" "MMBT5401"
 			(at 0 -2.4 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -7600,7 +7600,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "600R@100MHz 1A+"
+		(property "Value" "600R@100MHz 0.5A"
 			(at 0 -1.55 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -8172,7 +8172,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "32.4k 1%"
+		(property "Value" "33k 1%"
 			(at 0 -1.43 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -14743,7 +14743,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "bead 2A+"
+		(property "Value" "100R@100MHz 0.8A"
 			(at 0 -1.55 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -19199,7 +19199,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "BAT54WS"
+		(property "Value" "1N5819WS"
 			(at 0.1 -1.9 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -22439,7 +22439,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "10u 25V X7R"
+		(property "Value" "10u 50V"
 			(at 0 -1.85 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -24601,7 +24601,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "10u 16V X7R"
+		(property "Value" "10u 50V"
 			(at 0 -1.85 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -24850,7 +24850,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "16p C0G"
+		(property "Value" "15p C0G"
 			(at 0 -1.43 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -31736,7 +31736,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "16p C0G"
+		(property "Value" "15p C0G"
 			(at 0 -1.43 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -36957,7 +36957,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "10u 25V"
+		(property "Value" "10u 50V"
 			(at 0 -1.85 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -46157,7 +46157,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "33.2k 1%"
+		(property "Value" "33k 1%"
 			(at 0 -1.43 0)
 			(layer "B.Fab")
 			(hide yes)

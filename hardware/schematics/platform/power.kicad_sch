@@ -5819,7 +5819,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MMBT3906"
+		(property "Value" "MMBT5401"
 			(at 141.66 57.08 0)
 			(effects
 				(font
@@ -7415,7 +7415,7 @@
 				)
 			)
 		)
-		(property "Value" "bead 2A+"
+		(property "Value" "100R@100MHz 0.8A"
 			(at 34.29 126.34 90)
 			(effects
 				(font
@@ -8121,7 +8121,7 @@
 				)
 			)
 		)
-		(property "Value" "BAT54WS"
+		(property "Value" "1N5819WS"
 			(at 88.9 172.84 0)
 			(effects
 				(font
@@ -8475,7 +8475,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u 25V X7R"
+		(property "Value" "10u 50V"
 			(at 104.14 137.16 0)
 			(effects
 				(font
@@ -9137,7 +9137,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "33.2k 1%"
+		(property "Value" "33k 1%"
 			(at 208.28 137.16 0)
 			(effects
 				(font
@@ -9882,7 +9882,7 @@
 			)
 		)
 	)
-	(text "Vout = 0.768V x (1 + 33.2/10) = 3.32V"
+	(text "Vout = 0.768V x (1 + 33/10) = 3.30V"
 		(exclude_from_sim no)
 		(at 300 120 0)
 		(effects
@@ -10010,7 +10010,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u 25V"
+		(property "Value" "10u 50V"
 			(at 30.48 218.44 0)
 			(effects
 				(font
@@ -10603,7 +10603,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "32.4k 1%"
+		(property "Value" "33k 1%"
 			(at 101.6 218.44 0)
 			(effects
 				(font
@@ -10813,7 +10813,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u 16V X7R"
+		(property "Value" "10u 50V"
 			(at 116.84 218.44 0)
 			(effects
 				(font
@@ -12892,7 +12892,7 @@
 			)
 		)
 	)
-	(text "Vout = 1.185V x (1 + 32.4/10) = 5.02V. U2 pin 7: do not connect."
+	(text "Vout = 1.185V x (1 + 33/10) = 5.10V. U2 pin 7: do not connect."
 		(exclude_from_sim no)
 		(at 130 232 0)
 		(effects

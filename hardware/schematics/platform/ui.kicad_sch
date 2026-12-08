@@ -7261,7 +7261,7 @@
 				)
 			)
 		)
-		(property "Value" "600R@100MHz 1A+"
+		(property "Value" "600R@100MHz 0.5A"
 			(at 274.32 167.98 90)
 			(effects
 				(font

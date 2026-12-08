@@ -67,8 +67,8 @@ LCSC 번호는 [tools/fab.py](../hardware/schematics/platform/tools/fab.py)의 �
 
 | 용도 | 종류 | 비고 |
 |---|---|---|
-| 역극성 보호, 과전압 차단 | AO3401A ×2 (LCSC C15127) | + BZT52C10 ×2, BZT52C13, MMBT3906. 회로는 platform-hardware.md 2-1절 |
-| USB 전원 선택 | AO3401A ×1 추가, SS14, BAT54 | platform-hardware.md 2-5절 |
+| 역극성 보호, 과전압 차단 | AO3401A ×2 (LCSC C15127) | + BZT52C10 ×2, BZT52C13, MMBT5401. 회로는 platform-hardware.md 2-1절 |
+| USB 전원 선택 | AO3401A ×1 추가, SS14, 1N5819WS | platform-hardware.md 2-5절 |
 | 코덱 3.3V | XC6206P332MR급 소형 LDO | PCM3060 VDD 전용, +5VA에서 공급 |
 | 서지, 단락 | SMAJ18CA + PTC 0.5A (30V 이상) | |
 | 릴레이 구동 | AO3400A ×2 + 1N4148W ×2 (K1과 K3은 같이 구동) | 2N7002는 3.3V 게이트 구동에 부적합 |

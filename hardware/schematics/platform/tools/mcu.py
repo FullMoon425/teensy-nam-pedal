@@ -57,7 +57,7 @@ def draw():
     s.pwr('GND', *s.p('Y1', 2))
     for ref, n, x, lab, r in (('C33', 1, 45.72, 'HSE_IN', 180), ('C34', 3, 81.28, 'HSE_OUT', 0)):
         s.w(s.p('Y1', n), (x, cy), (x + (7.62 if r == 0 else -7.62), cy)); s.label(lab, x + (7.62 if r == 0 else -7.62), cy, r)
-        s.w((x, cy), (x, cy + G)); s.hang(ref, C, '16p C0G', x, cy + G, fp=C6)
+        s.w((x, cy), (x, cy + G)); s.hang(ref, C, '15p C0G', x, cy + G, fp=C6)
     # 부트, 리셋, 디버그
     s.box(12.7, 121.92, 134.62, 203.2, 'Boot, reset, debug')
     y = 139.7

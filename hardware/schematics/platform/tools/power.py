@@ -29,7 +29,7 @@ def draw():
     s.hang('C1', C, '100n 50V', 104.14, Y + G, fp=C6); s.w((104.14, Y), (104.14, Y + G))
     tp('TP1', 'VMID', 119.38, Y)
     qx, B, GR = 137.16, Y + 10.16, Y + 15.24
-    s.part('Q3', 'Transistor_BJT:MMBT3906', 'MMBT3906', qx, B, mir='x', ref_at=(4.5, -1.2), val_at=(4.5, 1.2))
+    s.part('Q3', 'Transistor_BJT:MMBT3906', 'MMBT5401', qx, B, mir='x', ref_at=(4.5, -1.2), val_at=(4.5, 1.2))
     s.w(s.p('Q3', 2), (qx + G, Y))
     rb = qx - 12.7
     s.hang('R2', R, '10k', rb, Y + G, None, fp=R6); s.w((rb, Y), (rb, Y + G)); s.w((rb, B), s.p('Q3', 1))
@@ -55,7 +55,7 @@ def draw():
     s.box(12.7, 104.14, 406.4, 187.96, '2. USB / 9V selection and 3.3V buck (runs from USB only, too)')
     Y = 129.54
     s.pwr('V9', 20.32, Y); s.w((20.32, Y), (30.48, Y))
-    s.part('FB1', 'Device:FerriteBead', 'bead 2A+', 34.29, Y, 90, fp='Inductor_SMD:L_0805_2012Metric', **UP)
+    s.part('FB1', 'Device:FerriteBead', '100R@100MHz 0.8A', 34.29, Y, 90, fp='Inductor_SMD:L_0805_2012Metric', **UP)
     s.w(s.p('FB1', 2), (60.96, Y)); s.label('V9_F', 39.37, Y)
     s.hang('C5', CP, '100u 25V', 50.8, Y + G, fp='Capacitor_SMD:CP_Elec_6.3x7.7'); s.w((50.8, Y), (50.8, Y + G))
     s.part('D2', DS, 'SS14', 64.77, Y, 180, fp='Diode_SMD:D_SMA', **UP)
@@ -68,12 +68,12 @@ def draw():
     s.w(s.p('Q4', 3), (qx - 5.08, yu)); s.w(s.p('Q4', 2), (91.44, yu), (91.44, Y))
     g = s.p('Q4', 1); gy = g[1] + G
     s.w(g, (qx, gy)); s.hang('R8', R, '100k', qx, gy, fp=R6)
-    s.part('D3', DS, 'BAT54WS', qx + 13.97, gy, 0, fp='Diode_SMD:D_SOD-323', ref_at=(0, 3), val_at=(0, 5.2), center=True)
+    s.part('D3', DS, '1N5819WS', qx + 13.97, gy, 0, fp='Diode_SMD:D_SOD-323', ref_at=(0, 3), val_at=(0, 5.2), center=True)
     s.w((qx, gy), s.p('D3', 1)); s.w(s.p('D3', 2), (qx + 22.86, gy)); s.pwr('V9', qx + 22.86, gy)
     s.w((40.64, yu), (40.64, yu + G)); s.hang('R9', R, '100k', 40.64, yu + G, None, fp=R6); m = yu + G + 7.62
     s.hang('R10', R, '150k', 40.64, m, fp=R6); s.w((40.64, m), (48.26, m)); s.label('VBUS_SENSE', 48.26, m, 0, 'hierarchical_label')
     # 벅
-    for ref, v, x, fp in (('C6', '10u 25V X7R', 101.6, C12), ('C7', '100n 50V', 119.38, C6)):
+    for ref, v, x, fp in (('C6', '10u 50V', 101.6, C12), ('C7', '100n 50V', 119.38, C6)):
         s.hang(ref, C, v, x, Y + G, fp=fp); s.w((x, Y), (x, Y + G))
     s.part('U1', 'Regulator_Switching:TPS563208', 'TPS563208DDCR', ux, Y + G, LCSC='C468250', ref_at=(-7.6, -9.2), val_at=(-7.6, -7))
     s.pwr('GND', *s.p('U1', 1))
@@ -84,27 +84,27 @@ def draw():
     s.part('L1', 'Device:L', '3.3uH Isat 4A+', 186.69, Y, 90, fp='Inductor_SMD:L_Changjiang_FNR5040S', **UP)
     s.w(s.p('L1', 2), (256.54, Y)); s.label('3V3_REG', 193.04, Y)
     fx = 205.74
-    s.w((fx, Y), (fx, Y + G)); s.hang('R12', R, '33.2k 1%', fx, Y + G, None, fp=R6); m = Y + G + 7.62
+    s.w((fx, Y), (fx, Y + G)); s.hang('R12', R, '33k 1%', fx, Y + G, None, fp=R6); m = Y + G + 7.62
     s.hang('R13', R, '10.0k 1%', fx, m, fp=R6); f = s.p('U1', 4); s.w(f, (165.1, f[1]), (165.1, m), (fx, m)); s.label('BUCK_FB', 180.34, m)
     for ref, x in (('C9', 223.52), ('C10', 241.3)): s.hang(ref, C, '22u 10V', x, Y + G, fp=C12); s.w((x, Y), (x, Y + G))
     s.part('R14', R, '0R (test link)', 260.35, Y, 90, fp='Resistor_SMD:R_1206_3216Metric', **UP)
     s.w(s.p('R14', 2), (294.64, Y)); s.pwr('+3V3', 294.64, Y); s.pwr('FLAG', 284.48, Y); tp('TP3', '+3V3', 271.78, Y)
-    s.text('Vout = 0.768V x (1 + 33.2/10) = 3.32V', 300, 120, 1.5)
+    s.text('Vout = 0.768V x (1 + 33/10) = 3.30V', 300, 120, 1.5)
     s.text('BUCK_IN: 10u + 100n only (USB inrush limit).\nD3 must stay a diode: it turns Q4 off before V9\nexceeds VBUS, so 9V cannot reach the PC.', 300, 128, 1.5)
     # ------------------------------------------------ 3. 아날로그
     s.box(12.7, 193.04, 406.4, 243.84, '3. Analog rails: +5VA (codec VCC), +3V3C (codec VDD), V9A (op-amps), VDDA (MCU ADC)')
     Y = 210.82
     s.pwr('V9', 20.32, Y); ux = 60.96; s.w((20.32, Y), (ux - 10.16, Y))
-    s.hang('C11', C, '10u 25V', 27.94, Y + G, fp=C12); s.w((27.94, Y), (27.94, Y + G))
+    s.hang('C11', C, '10u 50V', 27.94, Y + G, fp=C12); s.w((27.94, Y), (27.94, Y + G))
     s.part('U2', 'platform:TPS7A4901DGN', 'TPS7A4901DGNR', ux, Y + 5.08, LCSC='C16430', ref_at=(-7.6, -11.5), val_at=(-7.6, -9.2))
     e = s.p('U2', 5); s.w(e, (48.26, e[1]), (48.26, Y))
     n = s.p('U2', 6); s.w(n, (38.1, n[1])); s.hang('C12', C, '10n', 38.1, n[1], fp=C6)
     n = s.p('U2', 3); s.w(n, (50.8, n[1] + 5.08)); s.pwr('GND', 50.8, n[1] + 5.08)
     a, b = s.p('U2', 4), s.p('U2', 9); s.w(a, b, (b[0], b[1] + 5.08)); s.pwr('GND', b[0], b[1] + 5.08)
     o = s.p('U2', 1); s.w(o, (129.54, Y)); s.label('5VA_REG', 73.66, Y); m = Y + G + 7.62
-    for ref, lid, v, x in (('C13', C, '10n', 86.36), ('R15', R, '32.4k 1%', 99.06)): s.w((x, Y), (x, Y + G)); s.hang(ref, lid, v, x, Y + G, None, fp=C6 if lid == C else R6)
+    for ref, lid, v, x in (('C13', C, '10n', 86.36), ('R15', R, '33k 1%', 99.06)): s.w((x, Y), (x, Y + G)); s.hang(ref, lid, v, x, Y + G, None, fp=C6 if lid == C else R6)
     f = s.p('U2', 2); s.w(f, (78.74, f[1]), (78.74, m), (99.06, m)); s.hang('R16', R, '10.0k 1%', 99.06, m, fp=R6)
-    s.hang('C14', C, '10u 16V X7R', 114.3, Y + G, fp=C12); s.w((114.3, Y), (114.3, Y + G))
+    s.hang('C14', C, '10u 50V', 114.3, Y + G, fp=C12); s.w((114.3, Y), (114.3, Y + G))
     s.part('R17', R, '0R link', 133.35, Y, 90, fp=R6, **UP)
     s.w(s.p('R17', 2), (175.26, Y)); s.pwr('+5VA', 144.78, Y); s.pwr('FLAG', 152.4, Y); tp('TP4', '5VA', 157.48, Y)
     s.hang('C15', C, '1u 16V', 165.1, Y + G, fp=C6); s.w((165.1, Y), (165.1, Y + G))
@@ -120,7 +120,7 @@ def draw():
     s.w(s.p('FB2', 2), (x + 55.88, Y)); s.pwr('VDDA', x + 55.88, Y); s.pwr('FLAG', x + 45.72, Y)
     for ref, v, dx, fp in (('C18', '10u 16V', 17.78, C8), ('C19', '100n', 33.02, C6)): s.hang(ref, C, v, x + dx, Y + G, fp=fp); s.w((x + dx, Y), (x + dx, Y + G))
     s.w((383.54, Y), (393.7, Y)); tp('TP6', 'GND', 383.54, Y); s.pwr('FLAG', 393.7, Y); s.w((388.62, Y), (388.62, Y + G)); s.pwr('GND', 388.62, Y + G)
-    s.text('Vout = 1.185V x (1 + 32.4/10) = 5.02V. U2 pin 7: do not connect.', 130, 232, 1.5)
+    s.text('Vout = 1.185V x (1 + 33/10) = 5.10V. U2 pin 7: do not connect.', 130, 232, 1.5)
     s.text('Vref buffer is on the codec sheet.', 250, 232, 1.5)
     s.save()
     return s

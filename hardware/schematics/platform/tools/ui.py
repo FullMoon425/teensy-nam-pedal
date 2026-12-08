@@ -32,7 +32,7 @@ def draw():
         s.part(r, R, '470R', x + 17.78, y, 90, fp=R6, **UP); s.w((x, y), s.p(r, 1)); s.label(net, x, y, 180, 'hierarchical_label', 'input')
         s.w(s.p(r, 2), (x + 33.02, y)); s.hang('D%d' % (8 + i), 'Device:LED', v, x + 33.02, y, top='2', fp='LED_THT:LED_D3.0mm', ref_at=(-3, -1.27), val_at=(-3, 1.27))
     s.box(254, 134.62, 406.4, 205.74, 'OLED 2.23in 128x32 SPI (SSD1305), filtered supply')
-    y = 157.48; s.part('FB3', 'Device:FerriteBead', '600R@100MHz 1A+', 274.32, y, 90, fp='Inductor_SMD:L_0805_2012Metric', ref_at=(0, 3.5), val_at=(0, 10.5), center=True)
+    y = 157.48; s.part('FB3', 'Device:FerriteBead', '600R@100MHz 0.5A', 274.32, y, 90, fp='Inductor_SMD:L_0805_2012Metric', ref_at=(0, 3.5), val_at=(0, 10.5), center=True)
     s.pwr('+3V3', 264.16, y); s.w((264.16, y), s.p('FB3', 1))
     s.part('J9', 'Connector_Generic:Conn_01x07', 'OLED', 375.92, y + 7.62, fp='Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical', ref_at=(3, -2.5), val_at=(3, 0))
     s.w(s.p('FB3', 2), s.p('J9', 1)); s.label('OLED_VCC', 312.42, y)
