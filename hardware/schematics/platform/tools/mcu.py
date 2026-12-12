@@ -110,7 +110,7 @@ def draw():
     s.label('USB_CC1', *a); s.label('USB_CC2', *b)
     for ref, net, x in (('R34', 'USB_CC1', 373.38), ('R35', 'USB_CC2', 391.16)): s.w((x, 167.64), (x, 170.18)); s.label(net, x, 167.64, 90); s.hang(ref, R, '5.1k', x, 170.18, fp=R6)
     a, b, c, d = [s.p('J6', n) for n in ('A7', 'B7', 'A6', 'B6')]
-    s.part('U6', 'Power_Protection:USBLC6-2SC6', 'USBLC6-2SC6', 345.44, 193.04, LCSC='C7519', ref_at=(5, -7), val_at=(5, -4.8))
+    s.part('U6', 'Power_Protection:USBLC6-2SC6', 'USBLC6-2SC6', 345.44, 193.04, LCSC='C2687116', ref_at=(5, -7), val_at=(5, -4.8))
     s.w(a, b); s.w(c, d)
     m, pl = s.p('U6', 1), s.p('U6', 3)
     s.w(b, (325.12, b[1]), (325.12, m[1]), m); s.label('USB_DM_C', 311.15, b[1])
